@@ -1,0 +1,38 @@
+
+
+- stat:
+    path: /root/.bashrc
+  register: sym
+
+- stat:
+    path: /home/dangherve/.bashrc
+  register: sym2
+
+- name: remove the bashrc root
+  file: path=/root/.bashrc state=absent
+  when: sym.stat.islnk is defined and sym.stat.islnk == False
+
+- name: remove the bashrc dangherve
+  file: path=/home/dangherve/.bashrc state=absent
+  when: sym2.stat.islnk is defined and sym2.stat.islnk == False
+
+- name: bashrc root
+  file:
+     src=/home/dangherve/Dropbox/script/.bashrc
+     dest=/root/.bashrc
+     owner=root
+     group=root
+     mode=0644
+     state=link
+  when: sym.stat.exists is defined and sym.stat.exists == False
+
+- name: bashrc dangherve
+  file:
+     src=/home/dangherve/Dropbox/script/.bashrc
+     dest=/home/dangherve/.bashrc
+     owner=dangherve
+     group=dangherve
+     mode=0644
+     state=link
+  when: sym2.stat.exists is defined and sym2.stat.exists == False
+

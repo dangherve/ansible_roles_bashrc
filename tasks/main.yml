@@ -1,0 +1,21 @@
+---
+
+
+- stat:
+    path: /home/dangherve/Dropbox
+  register: sym
+
+- debug:
+    msg: "{{sym}}"
+
+- include_tasks: dropbox.yml
+  when: sym.stat.exists is true
+
+#- include_tasks: git.yml
+#  when: ansible_machine in dropbox_machine_map
+
+
+- debug:
+    msg: 'git'
+  when: sym.stat.exists is false
+
