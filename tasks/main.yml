@@ -6,7 +6,7 @@
   register: sym
 
 - debug:
-    msg: "{{sym}}"
+    msg: "{{ sym }}"
 
 - include_tasks: dropbox.yml
   when: sym.stat.exists is true
