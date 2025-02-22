@@ -2,7 +2,7 @@
 
 
 - stat:
-    path: /home/dangherve/Dropbox
+    path: /home/dangherve/Dropbox/script/.bashrc
   register: sym
 
 - debug:
