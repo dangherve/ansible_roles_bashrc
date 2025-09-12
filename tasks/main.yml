@@ -15,6 +15,12 @@
 #  when: ansible_machine in dropbox_machine_map
 
 
+- copy:
+    src: /home/dangherve/Dropbox/script/.bashrc
+    dest: /home/dangherve/.bashrc
+  when: sym.stat.exists is false
+
+
 - debug:
     msg: 'git'
   when: sym.stat.exists is false
