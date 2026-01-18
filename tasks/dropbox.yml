@@ -8,13 +8,33 @@
     path: /home/dangherve/.bashrc
   register: sym2
 
+- debug:
+    msg: "{{ sym }}"
+
 - name: remove the bashrc root
   file: path=/root/.bashrc state=absent
   when: sym.stat.islnk is defined and sym.stat.islnk == False
 
+- debug:
+    msg: "{{ sym2 }}"
+
+
 - name: remove the bashrc dangherve
   file: path=/home/dangherve/.bashrc state=absent
   when: sym2.stat.islnk is defined and sym2.stat.islnk == False
+
+- stat:
+    path: /home/dangherve/.bashrc
+  register: sym3
+
+- debug:
+    msg: "{{ sym3 }}"
+
+- name: waiting
+  ansible.builtin.pause:
+    prompt: "waiting bashrc creation dropbox"
+    minutes : 3
+  when: not sym3.stat.exists
 
 - name: bashrc root
   file:
@@ -35,4 +55,3 @@
      mode=0644
      state=link
   when: sym2.stat.exists is defined and sym2.stat.exists == False
-
