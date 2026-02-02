@@ -1,27 +1,8 @@
 ---
 
-
-- stat:
-    path: /home/dangherve/Dropbox/script/.bashrc
-  register: sym
-
-- debug:
-    msg: "{{ sym }}"
-
-- include_tasks: dropbox.yml
-  when: sym.stat.exists is true
-
-#- include_tasks: git.yml
-#  when: ansible_machine in dropbox_machine_map
-
-
-- copy:
-    src: /home/dangherve/Dropbox/script/.bashrc
-    dest: /home/dangherve/.bashrc
-  when: sym.stat.exists is false
-
-
-- debug:
-    msg: 'git'
-  when: sym.stat.exists is false
-
+- include_tasks: user.yml
+  args:
+    apply:
+        become: yes
+        become_user: "{{ item.user }}"
+  with_items: "{{ bashrcUser }}"

@@ -1,0 +1,7 @@
+bashrcUser:
+    - user: exemple
+      source: url
+      address: toto
+    - user: exemple2
+      source: dropbox
+      file: toto

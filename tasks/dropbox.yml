@@ -1,57 +1,30 @@
 
+- stat:
+    path: ~/.bashrc
+  register: bashrc
+
+- name: remove the bashrc for {{ item.user }} if not link
+  file:
+    path: ~/.bashrc
+    state: absent
+  when: bashrc.stat.islnk is defined and bashrc.stat.islnk == False
 
 - stat:
-    path: /root/.bashrc
-  register: sym
-
-- stat:
-    path: /home/dangherve/.bashrc
-  register: sym2
-
-- debug:
-    msg: "{{ sym }}"
-
-- name: remove the bashrc root
-  file: path=/root/.bashrc state=absent
-  when: sym.stat.islnk is defined and sym.stat.islnk == False
-
-- debug:
-    msg: "{{ sym2 }}"
-
-
-- name: remove the bashrc dangherve
-  file: path=/home/dangherve/.bashrc state=absent
-  when: sym2.stat.islnk is defined and sym2.stat.islnk == False
-
-- stat:
-    path: /home/dangherve/.bashrc
-  register: sym3
-
-- debug:
-    msg: "{{ sym3 }}"
+    path: "{{ item.file }}"
+  register: bashrcDropbox
 
 - name: waiting
-  ansible.builtin.pause:
+  pause:
     prompt: "waiting bashrc creation dropbox"
     minutes : 3
-  when: not sym3.stat.exists
+  when: not bashrcDropbox.stat.exists
 
-- name: bashrc root
+- name: create bashrc link for {{ item.user }}
   file:
-     src=/home/dangherve/Dropbox/script/.bashrc
-     dest=/root/.bashrc
-     owner=root
-     group=root
-     mode=0644
-     state=link
-  when: sym.stat.exists is defined and sym.stat.exists == False
+     src: "{{ item.file }}"
+     dest: ~/.bashrc
+     mode: 0644
+     state: link
+  when: bashrc.stat.exists is defined and bashrc.stat.exists == False
 
-- name: bashrc dangherve
-  file:
-     src=/home/dangherve/Dropbox/script/.bashrc
-     dest=/home/dangherve/.bashrc
-     owner=dangherve
-     group=dangherve
-     mode=0644
-     state=link
-  when: sym2.stat.exists is defined and sym2.stat.exists == False
+

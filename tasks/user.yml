@@ -1,0 +1,10 @@
+
+- include_tasks: dropbox.yml
+  when: item.source == "dropbox"
+
+- include_tasks: url.yml
+  when: item.source == "url"
+
+
+
+

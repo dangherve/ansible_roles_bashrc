@@ -1,0 +1,11 @@
+
+- name: remove the bashrc for {{ item.user }}
+  file:
+    path: ~/.bashrc
+    state: absent
+
+- name: Download bashrc for {{ item.user }}
+  get_url:
+    url: "{{ item.address }}"
+    dest: ~/.bashrc
+    mode: '0644'
