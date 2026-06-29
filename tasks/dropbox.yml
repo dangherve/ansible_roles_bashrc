@@ -1,4 +1,7 @@
 
+- debug:
+    msg: "************************** drobpbox *********************************"
+
 - stat:
     path: ~/.bashrc
   register: bashrc
@@ -25,6 +28,7 @@
      dest: ~/.bashrc
      mode: 0644
      state: link
+     force: yes
   when: bashrc.stat.exists is defined and bashrc.stat.exists == False
 
 
